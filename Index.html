@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<charset lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Roseylne Wambui ❤️</title>
+
+    <style>
+        :root {
+            --primary-blue: #0077be;
+            --accent-blue: #a2d2ff;
+            --envelope-color: #cbd5e1;
+            --paper-color: #ffffff;
+        }
+
+        html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
+
+        body {
+            margin: 0;
+            font-family: 'Georgia', serif;
+            color: white;
+            background: #000814; 
+            overflow-x: hidden;
+        }
+
+        #stars { position: fixed; width: 100%; height: 100%; z-index: -2; }
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 5s infinite ease-in-out;
+        }
+        @keyframes twinkle { 0%, 100% { opacity: 0.2; } 50% { opacity: 1; } }
+
+        section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            box-sizing: border-box;
+            scroll-snap-align: start;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        section.show { opacity: 1; transform: translateY(0); }
+
+        /* The Envelope Design */
+        .envelope-wrapper {
+            position: relative;
+            width: 320px;
+            height: 220px;
+            background: var(--envelope-color);
+            border-radius: 4px;
+            cursor: pointer;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            perspective: 1000px;
+        }
+
+        .flap {
+            position: absolute;
+            top: 0; left: 0; width: 0; height: 0;
+            border-left: 160px solid transparent;
+            border-right: 160px solid transparent;
+            border-top: 120px solid #94a3b8;
+            transform-origin: top;
+            transition: transform 0.6s;
+            z-index: 3;
+        }
+
+        .letter-content {
+            position: absolute;
+            top: 5px; left: 10px;
+            width: 300px; height: 200px;
+            background: var(--paper-color);
+            color: #1e293b;
+            padding: 25px;
+            box-sizing: border-box;
+            transition: transform 0.8s;
+            z-index: 2;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .envelope-wrapper.open .flap { transform: rotateX(180deg); z-index: 1; }
+        .envelope-wrapper.open .letter-content { transform: translateY(-130px); z-index: 4; }
+
+        /* Gallery */
+        .gallery {
+            width: 100%;
+            max-width: 450px;
+            border: 10px solid white;
+            box-shadow: 0 40px 80px rgba(0,0,0,0.8);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .slider { display: flex; transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+        .slider img { width: 100%; display: block; object-fit: cover; aspect-ratio: 1/1; }
+
+        /* Blue Hearts */
+        .heart {
+            position: fixed;
+            bottom: -20px;
+            color: var(--accent-blue);
+            animation: floatUp 8s linear infinite;
+            z-index: -1;
+            opacity: 0.6;
+        }
+        @keyframes floatUp { to { transform: translateY(-110vh) rotate(360deg); opacity: 0; } }
+
+        .blue-glow { color: var(--accent-blue); text-shadow: 0 0 15px rgba(162, 210, 255, 0.5); text-align: center; }
+        
+        audio { visibility: hidden; position: absolute; }
+    </style>
+</head>
+<body>
+
+<div id="stars"></div>
+
+<audio id="bgmusic" loop preload="auto">
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<section id="intro">
+    <div class="envelope-wrapper" id="envelope">
+        <div class="flap"></div>
+        <div class="letter-content">
+            <p style="margin:0; font-size: 12px; text-align: right;">13.12.2023</p>
+            <h3 style="margin: 10px 0; color: var(--primary-blue);">Dearest Roseylne,</h3>
+            <p style="font-size: 14px; font-style: italic;">Since the very first day... tap to open.</p>
+        </div>
+    </div>
+    <h1 class="blue-glow" style="margin-top: 140px;">For Roseylne Wambui</h1>
+    <p style="color: rgba(255,255,255,0.5); font-size: 12px;">(Click the letter to begin)</p>
+</section>
+
+<section id="memories">
+    <h1 class="blue-glow">Our Story Since Dec 13 📸</h1>
+    <div class="gallery">
+        <div class="slider" id="slider">
+            <img src="https://i.postimg.cc/mD83WPrN/Screenshot-20260309-140232.jpg" alt="Roseylne 1">
+            <img src="https://i.postimg.cc/zXv3Z69f/Screenshot-20260309-140220.jpg" alt="Roseylne 2">
+            <img src="https://i.postimg.cc/XvS6v9K3/Screenshot-20260309-140209.jpg" alt="Roseylne 3">
+            <img src="https://i.postimg.cc/NfdZ45w3/Screenshot-20260309-140134.jpg" alt="Roseylne 4">
+        </div>
+    </div>
+</section>
+
+<section id="message">
+    <h1 class="blue-glow">Always You 💙</h1>
+    <div style="max-width: 600px; font-size: 22px; line-height: 1.6; padding: 30px; border-top: 1px solid var(--accent-blue); border-bottom: 1px solid var(--accent-blue);">
+        <p id="typewriter" style="margin:0;"></p>
+    </div>
+    <p style="margin-top: 20px; font-style: italic; color: var(--accent-blue);">Forever & Always</p>
+</section>
+
+<script>
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) entry.target.classList.add('show');
+        });
+    }, { threshold: 0.2 });
+    document.querySelectorAll('section').forEach(sec => observer.observe(sec));
+
+    const starsContainer = document.getElementById("stars");
+    for (let i = 0; i < 100; i++) {
+        const star = document.createElement("div");
+        star.classList.add("star");
+        star.style.top = Math.random() * 100 + "%";
+        star.style.left = Math.random() * 100 + "%";
+        const size = Math.random() * 2 + 1;
+        star.style.width = size + "px"; star.style.height = size + "px";
+        star.style.animationDuration = (Math.random() * 3 + 2) + "s";
+        starsContainer.appendChild(star);
+    }
+
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "💙";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (Math.random() * 15 + 15) + "px";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 8000);
+    }, 800);
+
+    const envelope = document.getElementById("envelope");
+    const music = document.getElementById("bgmusic");
+
+    envelope.addEventListener("click", () => {
+        envelope.classList.toggle("open");
+        music.play();
+
+        if(envelope.classList.contains("open")) {
+            setTimeout(() => {
+                document.getElementById('memories').scrollIntoView({ behavior: 'smooth' });
+            }, 2500);
+        }
+    });
+
+    let idx = 0;
+    const slider = document.getElementById("slider");
+    setInterval(() => {
+        if (slider.children.length > 0) {
+            idx = (idx + 1) % slider.children.length;
+            slider.style.transform = `translateX(-${idx * 100}%)`;
+        }
+    }, 4000);
+
+    const text = "To Roseylne Wambui: Since December 13, 2023, my life has been filled with so much color. You are my best friend, my greatest adventure, and the person I want to share every sunset with. Thank you for being you, Roseylne. I love you.";
+    let charIdx = 0;
+    const typeTarget = document.getElementById("typewriter");
+
+    function type() {
+        if (charIdx < text.length) {
+            typeTarget.textContent += text.charAt(charIdx);
+            charIdx++;
+            setTimeout(type, 60);
+        }
+    }
+
+    const typeObserver = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting && charIdx === 0) type();
+    });
+    typeObserver.observe(typeTarget);
+</script>
+
+</body>
+</html>
